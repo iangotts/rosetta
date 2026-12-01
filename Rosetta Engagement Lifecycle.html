@@ -1,0 +1,259 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rosetta Engagement Lifecycle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>
+/* Layout: executive one-pager — header, two-zone diagram split by a dashed project boundary, footer */
+:root{
+  --bg:#f2f2ee; --sheet:#f6f6f3; --card:#ffffff; --ink:#1b2537; --muted:#4f5a6c;
+  --rule:#cfd2d8; --navy:#1d2c47; --navy-deep:#111b2e; --gold:#bf8a2e;
+  --on-navy:#ffffff; --on-navy-muted:#c3cbd9; --arrow:#45526a;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141d; --sheet:#141a25; --card:#1a2231; --ink:#e7eaf0; --muted:#a2acbd;
+  --rule:#2e3a50; --navy:#22365b; --navy-deep:#0b1220; --gold:#d8a548;
+  --on-navy:#ffffff; --on-navy-muted:#c3cbd9; --arrow:#8e9bb3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141d; --sheet:#141a25; --card:#1a2231; --ink:#e7eaf0; --muted:#a2acbd;
+  --rule:#2e3a50; --navy:#22365b; --navy-deep:#0b1220; --gold:#d8a548;
+  --on-navy:#ffffff; --on-navy-muted:#c3cbd9; --arrow:#8e9bb3; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.sheet{max-width:1320px;margin:0 auto;background:var(--sheet);padding:36px 32px 22px;display:flex;flex-direction:column;gap:22px}
+.bar{width:44px;height:3px;background:var(--gold)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(24px,3.2vw,36px);font-weight:700;line-height:1.15;margin:4px 0 0;text-wrap:balance}
+.lede{margin:0;color:var(--muted);font-size:16px;max-width:75ch}
+.head{display:flex;flex-direction:column;gap:8px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:980px;height:auto}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--rule);padding-top:12px;font-size:12px;color:var(--muted)}
+
+/* SVG styling */
+svg text{font-family:var(--serif);fill:var(--ink)}
+.zone{font-size:13px;font-weight:700;letter-spacing:.14em;fill:var(--ink)}
+.zone-n{fill:var(--gold)}
+.zone-sub{font-size:13px;fill:var(--muted);font-style:italic}
+.rule{stroke:var(--ink);stroke-width:1.2}
+.divider{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:10 8}
+.frame{fill:var(--card);stroke:var(--rule)}
+.chip{fill:var(--sheet);stroke:var(--rule)}
+.bar-ink{fill:var(--ink)}
+.skill{fill:var(--card);stroke:var(--gold);stroke-width:1.6}
+.navy{fill:var(--navy)}
+.navy-deep{fill:var(--navy-deep);stroke:var(--navy)}
+.eb{font-size:11px;font-weight:700;letter-spacing:.13em;fill:var(--muted)}
+.eb-gold{font-size:11px;font-weight:700;letter-spacing:.13em;fill:var(--gold)}
+.t{font-size:20px;font-weight:700}
+.t-sm{font-size:15px;font-weight:700}
+.d{font-size:13.5px;fill:var(--muted)}
+.d-sm{font-size:12px;fill:var(--muted)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:var(--muted)}
+.on-n{fill:var(--on-navy)}
+.on-n-m{fill:var(--on-navy-muted)}
+.big{font-size:30px;font-weight:700;fill:var(--on-navy)}
+.gold-rule{stroke:var(--gold);stroke-width:2}
+.sq{fill:var(--gold)}
+.ar{fill:none;stroke:var(--arrow);stroke-width:1.6}
+.ar-x{fill:none;stroke:var(--gold);stroke-width:2.2}
+.head-fill{fill:var(--arrow)}
+.head-gold{fill:var(--gold)}
+.lbl-bg{fill:var(--sheet)}
+.lbl{font-size:12px;font-style:italic;fill:var(--muted)}
+</style>
+
+<div class="sheet">
+  <div class="head">
+    <div class="bar"></div>
+    <p class="eyebrow">Rosetta · Engagement Lifecycle</p>
+    <h1>Excavate before the project. Advise during it.</h1>
+    <p class="lede">Before kickoff, Rosetta turns the customer's org and dossier into an engagement twin. Once the project starts, the same graph powers advisory skills that answer live questions and write the output.</p>
+  </div>
+
+  <div class="scroll">
+  <svg viewBox="0 0 1320 900" role="img" aria-labelledby="dg-title dg-desc">
+    <title id="dg-title">Rosetta pre-project and project architecture</title>
+    <desc id="dg-desc">Pre-project: source documents feed Rosetta Graphify, which builds the Rosetta-Deploy graph. The org feeds Elements forensic skills, the dossier feeds Archaeology skills, which write the twin. Project: the same graph, the twin, the org, user questions and phase knowledge feed Elements and Advisory skills, which write the output.</desc>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head-fill" d="M0 0 L10 5 L0 10 z"/></marker>
+      <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head-gold" d="M0 0 L10 5 L0 10 z"/></marker>
+    </defs>
+
+    <!-- Zone headers -->
+    <text class="zone" x="20" y="28"><tspan class="zone-n">01 </tspan>PRE-PROJECT</text>
+    <text class="zone-sub" x="600" y="28" text-anchor="end">Build the twin</text>
+    <line class="rule" x1="20" y1="40" x2="600" y2="40"/>
+    <text class="zone" x="720" y="28"><tspan class="zone-n">02 </tspan>PROJECT</text>
+    <text class="zone-sub" x="1300" y="28" text-anchor="end">Advise and deliver</text>
+    <line class="rule" x1="720" y1="40" x2="1300" y2="40"/>
+
+    <!-- Boundary -->
+    <line class="divider" x1="660" y1="14" x2="660" y2="890"/>
+
+    <!-- ============ PRE-PROJECT ============ -->
+    <!-- Customer -->
+    <rect class="frame" x="20" y="60" width="580" height="140"/>
+    <text class="eb" x="36" y="84">CUSTOMER</text>
+    <rect class="chip" x="36" y="98" width="160" height="86"/><rect class="bar-ink" x="36" y="98" width="3" height="86"/>
+    <text class="t-sm" x="50" y="122">Org</text>
+    <text class="d-sm" x="50" y="144">Live Salesforce org,</text>
+    <text class="d-sm" x="50" y="161">metadata and config</text>
+    <rect class="chip" x="220" y="98" width="160" height="86"/><rect class="bar-ink" x="220" y="98" width="3" height="86"/>
+    <text class="t-sm" x="234" y="122">Dossier</text>
+    <text class="d-sm" x="234" y="144">Design docs, interviews,</text>
+    <text class="d-sm" x="234" y="161">notes and decisions</text>
+    <rect class="chip" x="404" y="98" width="180" height="86"/><rect class="bar-ink" x="404" y="98" width="3" height="86"/>
+    <text class="t-sm" x="418" y="122">Twin</text>
+    <text class="d-sm" x="418" y="144">Engagement twin</text>
+    <text class="mono" x="418" y="163">archaeology/twin.json</text>
+
+    <!-- Skills -->
+    <rect class="skill" x="20" y="260" width="250" height="140"/>
+    <text class="eb-gold" x="36" y="284">ROSETTA · CLAUDE SKILLS</text>
+    <text class="t" x="36" y="312">Elements Skills</text>
+    <rect class="sq" x="36" y="330" width="7" height="7"/><text class="d" x="52" y="338">Forensic</text>
+    <text class="d-sm" x="36" y="366">Reads what the live org</text>
+    <text class="d-sm" x="36" y="383">actually shows</text>
+
+    <rect class="skill" x="330" y="260" width="270" height="140"/>
+    <text class="eb-gold" x="346" y="284">ROSETTA · CLAUDE SKILLS</text>
+    <text class="t" x="346" y="312">Archaeology Skills</text>
+    <rect class="sq" x="346" y="330" width="7" height="7"/><text class="d" x="362" y="338">Survey · Excavate</text>
+    <rect class="sq" x="346" y="352" width="7" height="7"/><text class="d" x="362" y="360">Classify · Preserve</text>
+    <text class="d-sm" x="346" y="385">Excavates the dossier into the twin</text>
+
+    <!-- Deploy graph -->
+    <rect class="navy" x="20" y="460" width="580" height="150"/>
+    <text class="eb-gold" x="40" y="488">ROSETTA-DEPLOY</text>
+    <text class="t on-n" x="40" y="516">Knowledge graph</text>
+    <line class="gold-rule" x1="40" y1="532" x2="140" y2="532"/>
+    <line class="gold-rule" x1="170" y1="532" x2="270" y2="532"/>
+    <text class="big" x="40" y="568">100</text><text class="d-sm on-n-m" x="40" y="590">datasets</text>
+    <text class="big" x="170" y="568">100k</text><text class="d-sm on-n-m" x="170" y="590">documents</text>
+    <text class="d on-n-m" x="320" y="568">Canon the archaeology skills</text>
+    <text class="d on-n-m" x="320" y="587">read while building the twin</text>
+
+    <!-- Graphify -->
+    <rect class="navy-deep" x="20" y="660" width="580" height="74"/>
+    <text class="eb-gold" x="40" y="690">ROSETTA GRAPHIFY</text>
+    <text class="d on-n" x="40" y="714">Ingests the source documents and builds the graph</text>
+
+    <!-- Sources -->
+    <rect class="frame" x="20" y="784" width="580" height="100"/><rect class="bar-ink" x="20" y="784" width="3" height="100"/>
+    <text class="eb" x="40" y="808">SOURCE DOCUMENTS</text>
+    <text class="t" x="40" y="836">Salesforce documentation</text>
+    <rect class="sq" x="40" y="856" width="7" height="7"/><text class="d" x="56" y="864">SF docs</text>
+    <rect class="sq" x="140" y="856" width="7" height="7"/><text class="d" x="156" y="864">100 datasets</text>
+    <rect class="sq" x="270" y="856" width="7" height="7"/><text class="d" x="286" y="864">100k docs</text>
+
+    <!-- Pre-project arrows -->
+    <path class="ar" d="M116 184 V256" marker-end="url(#ah)"/>
+    <path class="ar" d="M300 184 V228 H420 V256" marker-end="url(#ah)"/>
+    <path class="ar" d="M494 260 V188" marker-end="url(#ah)"/>
+    <path class="ar" d="M274 330 H326" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <path class="ar" d="M465 460 V404" marker-end="url(#ah)"/>
+    <path class="ar" d="M310 660 V614" marker-end="url(#ah)"/>
+    <path class="ar" d="M310 784 V738" marker-end="url(#ah)"/>
+
+    <!-- Carry-over across the boundary -->
+    <path class="ar-x" d="M600 535 H714" marker-end="url(#ahg)"/>
+    <rect class="lbl-bg" x="618" y="500" width="84" height="22"/>
+    <text class="lbl" x="660" y="515" text-anchor="middle">same graph</text>
+    <rect class="lbl-bg" x="618" y="548" width="84" height="22"/>
+    <text class="lbl" x="660" y="563" text-anchor="middle">carried in</text>
+
+    <!-- ============ PROJECT ============ -->
+    <!-- Customer -->
+    <rect class="frame" x="720" y="60" width="410" height="140"/>
+    <text class="eb" x="736" y="84">CUSTOMER</text>
+    <rect class="chip" x="734" y="98" width="90" height="86"/><rect class="bar-ink" x="734" y="98" width="3" height="86"/>
+    <text class="t-sm" x="746" y="122">Org</text>
+    <text class="d-sm" x="746" y="144">Live org</text>
+    <rect class="chip" x="832" y="98" width="90" height="86"/><rect class="bar-ink" x="832" y="98" width="3" height="86"/>
+    <text class="t-sm" x="844" y="122">Dossier</text>
+    <text class="d-sm" x="844" y="144">Project</text>
+    <text class="d-sm" x="844" y="160">record</text>
+    <rect class="chip" x="930" y="98" width="90" height="86"/><rect class="bar-ink" x="930" y="98" width="3" height="86"/>
+    <text class="t-sm" x="942" y="122">Twin</text>
+    <text class="d-sm" x="942" y="144">Built pre-</text>
+    <text class="d-sm" x="942" y="160">project</text>
+    <rect class="chip" x="1028" y="98" width="90" height="86"/><rect class="bar-ink" x="1028" y="98" width="3" height="86"/>
+    <text class="t-sm" x="1040" y="122">Output</text>
+    <text class="d-sm" x="1040" y="144">Deliverables</text>
+
+    <!-- User questions -->
+    <rect class="frame" x="1160" y="60" width="140" height="140"/><rect class="bar-ink" x="1160" y="60" width="3" height="140"/>
+    <text class="eb" x="1176" y="84">ASKED LIVE</text>
+    <text class="t" x="1176" y="112">User</text>
+    <text class="t" x="1176" y="136">Questions</text>
+    <text class="d-sm" x="1176" y="162">From the team</text>
+    <text class="d-sm" x="1176" y="178">during delivery</text>
+
+    <!-- Skills -->
+    <rect class="skill" x="720" y="260" width="240" height="140"/>
+    <text class="eb-gold" x="736" y="284">ROSETTA · CLAUDE SKILLS</text>
+    <text class="t" x="736" y="312">Elements Skills</text>
+    <rect class="sq" x="736" y="330" width="7" height="7"/><text class="d" x="752" y="338">Forensic</text>
+    <rect class="sq" x="736" y="352" width="7" height="7"/><text class="d" x="752" y="360">Impact assessment</text>
+    <text class="d-sm" x="736" y="385">What a change touches in the org</text>
+
+    <rect class="skill" x="1010" y="260" width="290" height="140"/>
+    <text class="eb-gold" x="1026" y="284">ROSETTA · CLAUDE SKILLS</text>
+    <text class="t" x="1026" y="312">Advisory Skills</text>
+    <rect class="sq" x="1026" y="330" width="7" height="7"/><text class="d" x="1042" y="338">Answers questions in context</text>
+    <rect class="sq" x="1026" y="352" width="7" height="7"/><text class="d" x="1042" y="360">Writes the output</text>
+    <text class="d-sm" x="1026" y="385">Cites the graph, twin and phase</text>
+
+    <!-- Deploy graph -->
+    <rect class="navy" x="720" y="460" width="380" height="150"/>
+    <text class="eb-gold" x="740" y="488">ROSETTA-DEPLOY</text>
+    <text class="t on-n" x="740" y="516">Knowledge graph</text>
+    <line class="gold-rule" x1="740" y1="532" x2="840" y2="532"/>
+    <line class="gold-rule" x1="870" y1="532" x2="970" y2="532"/>
+    <text class="big" x="740" y="568">100</text><text class="d-sm on-n-m" x="740" y="590">datasets</text>
+    <text class="big" x="870" y="568">100k</text><text class="d-sm on-n-m" x="870" y="590">documents</text>
+
+    <!-- Phase knowledge -->
+    <rect class="frame" x="1140" y="460" width="160" height="150"/><rect class="bar-ink" x="1140" y="460" width="3" height="150"/>
+    <text class="eb" x="1156" y="484">PHASE KNOWLEDGE</text>
+    <text class="t" x="1156" y="512">By phase</text>
+    <rect class="sq" x="1156" y="530" width="7" height="7"/><text class="d" x="1172" y="538">Phase</text>
+    <rect class="sq" x="1156" y="552" width="7" height="7"/><text class="d" x="1172" y="560">Question</text>
+    <text class="d-sm" x="1156" y="590">What to ask, and when</text>
+
+    <!-- Project arrows -->
+    <path class="ar" d="M779 184 V256" marker-end="url(#ah)"/>
+    <path class="ar" d="M975 184 V228 H1040 V256" marker-end="url(#ah)"/>
+    <path class="ar" d="M1073 260 V188" marker-end="url(#ah)"/>
+    <path class="ar" d="M1230 200 V256" marker-end="url(#ah)"/>
+    <path class="ar" d="M960 330 H1006" marker-end="url(#ah)"/>
+    <path class="ar" d="M1060 460 V404" marker-end="url(#ah)"/>
+    <path class="ar" d="M1220 460 V404" marker-end="url(#ah)"/>
+
+    <!-- Key -->
+    <text class="eb" x="720" y="676">KEY</text>
+    <line class="rule" x1="720" y1="688" x2="1300" y2="688" style="stroke:var(--rule)"/>
+    <rect class="navy" x="720" y="708" width="34" height="22"/>
+    <text class="d" x="766" y="724">Rosetta knowledge graph and tooling</text>
+    <rect class="skill" x="720" y="744" width="34" height="22"/>
+    <text class="d" x="766" y="760">Claude skills that read and write</text>
+    <rect class="frame" x="720" y="780" width="34" height="22"/><rect class="bar-ink" x="720" y="780" width="3" height="22"/>
+    <text class="d" x="766" y="796">Customer artifacts and inputs</text>
+    <path class="ar" d="M1020 719 H1060" marker-end="url(#ah)"/>
+    <text class="d" x="1072" y="724">Feeds or writes</text>
+    <path class="ar-x" d="M1020 755 H1060" marker-end="url(#ahg)"/>
+    <text class="d" x="1072" y="760">Carried across the boundary</text>
+    <line class="divider" x1="1020" y1="791" x2="1060" y2="791"/>
+    <text class="d" x="1072" y="796">Project kickoff</text>
+  </svg>
+  </div>
+
+  <footer>
+    <span>Keenan Vision LLC · Rosetta engagement lifecycle · December 2026</span>
+    <span>Confidential. Prepared for executive briefing.</span>
+  </footer>
+</div>
+
+</body></html>
